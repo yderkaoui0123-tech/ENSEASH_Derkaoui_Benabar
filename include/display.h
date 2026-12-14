@@ -1,0 +1,12 @@
+#ifndef DISPLAY_H
+#define DISPLAY_H
+
+#define MAX_MSG_LEN 256
+#define WELCOME_PROMPT "Bienvenue dans le Shell ENSEA.\nPour quitter, tapez 'exit'.\n"
+#define FIRST_PROMPT "enseash % "
+
+void display_welcome_prompt(void);
+void display_first_prompt(void);
+
+#endif
+
