@@ -6,6 +6,7 @@
 
 
 ssize_t read_command(char *buffer, size_t max_len) {
+	/* Reserve 1 byte for the null terminator to prevent buffer overflow */
     ssize_t bytes_read = read(STDIN_FILENO, buffer, max_len - 1);
 
     if (bytes_read > 0) {
@@ -18,20 +19,23 @@ ssize_t read_command(char *buffer, size_t max_len) {
     return bytes_read;
 }
 
-void execute_command(const char *command) {
+int execute_command(const char *command, int *status) {
     if (command[0] == '\0') {
-        return;
+        return 0;
     }
 
     pid_t pid = fork();
 
     if (pid == 0) {
         execlp(command, command, (char *)NULL);
+        /* Only reached if execlp fails; _exit avoids flushing parent buffers twice */
         perror(command);
         _exit(EXIT_FAILURE);
     } else if (pid > 0) {
-        wait(NULL);
+        wait(status);
+        return 1;
     } else {
         perror("fork");
+        return 0;
     }
 }

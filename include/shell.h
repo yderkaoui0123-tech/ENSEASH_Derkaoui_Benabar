@@ -8,6 +8,6 @@
 #define EXIT_CMD "exit"
 
 ssize_t read_command(char *buffer, size_t max_len);
-void execute_command(const char *command);
+int execute_command(const char *command, int *status);
 
 #endif
