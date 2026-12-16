@@ -7,15 +7,15 @@
 
 #define EXIT_MESSAGE "Bye bye...\n"
 
-#define EXIT_PROMPT_FMT "enseash [exit:%d] %% "
-#define SIGN_PROMPT_FMT "enseash [sign:%d] %% "
+#define EXIT_PROMPT_FMT "enseash [exit:%d|%ldms] %% "
+#define SIGN_PROMPT_FMT "enseash [sign:%d|%ldms] %% "
 
 void display_welcome_prompt(void);
 void display_first_prompt(void);
 
 void display_exit_message(void);
 
-void display_status_prompt(int status);
+void display_status_prompt(int status, long exec_time_ms);
 
 #endif
 

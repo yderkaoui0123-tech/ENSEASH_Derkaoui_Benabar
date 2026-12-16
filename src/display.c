@@ -16,14 +16,14 @@ void display_exit_message(void) {
     write(STDOUT_FILENO, EXIT_MESSAGE, strnlen(EXIT_MESSAGE, MAX_MSG_LEN));
 }
 
-void display_status_prompt(int status) {
+void display_status_prompt(int status, long exec_time_ms) {
     char prompt[MAX_MSG_LEN];
 	/* Decode raw wait() bitfield and format into a bounded buffer to avoid printf */
     if (WIFEXITED(status)) {
-        snprintf(prompt, MAX_MSG_LEN, EXIT_PROMPT_FMT, WEXITSTATUS(status));
+        snprintf(prompt, MAX_MSG_LEN, EXIT_PROMPT_FMT, WEXITSTATUS(status),exec_time_ms);
         write(STDOUT_FILENO, prompt, strnlen(prompt, MAX_MSG_LEN));
     } else if (WIFSIGNALED(status)) {
-        snprintf(prompt, MAX_MSG_LEN, SIGN_PROMPT_FMT, WTERMSIG(status));
+        snprintf(prompt, MAX_MSG_LEN, SIGN_PROMPT_FMT, WTERMSIG(status), exec_time_ms);
         write(STDOUT_FILENO, prompt, strnlen(prompt, MAX_MSG_LEN));
     } else {
         display_first_prompt();

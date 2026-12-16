@@ -3,6 +3,7 @@
 #include <sys/wait.h>
 #include <unistd.h>
 #include "shell.h"
+#include <time.h>
 
 
 ssize_t read_command(char *buffer, size_t max_len) {
@@ -19,11 +20,15 @@ ssize_t read_command(char *buffer, size_t max_len) {
     return bytes_read;
 }
 
-int execute_command(const char *command, int *status) {
+int execute_command(const char *command, int *status, long *exec_time_ms) {
     if (command[0] == '\0') {
         return 0;
     }
-
+    
+    struct timespec start;
+    struct timespec end;
+	/* Use CLOCK_MONOTONIC so system clock adjustments cannot skew elapsed time */
+    clock_gettime(CLOCK_MONOTONIC, &start);
     pid_t pid = fork();
 
     if (pid == 0) {
@@ -33,6 +38,9 @@ int execute_command(const char *command, int *status) {
         _exit(EXIT_FAILURE);
     } else if (pid > 0) {
         wait(status);
+        clock_gettime(CLOCK_MONOTONIC, &end);
+        *exec_time_ms = (end.tv_sec - start.tv_sec) * MS_PER_SEC
+                      + (end.tv_nsec - start.tv_nsec) / NS_PER_MS;
         return 1;
     } else {
         perror("fork");

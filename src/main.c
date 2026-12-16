@@ -7,6 +7,7 @@
 int main(void) {
     char command[MAX_CMD_LEN];
     int status = 0;
+    long exec_time_ms = 0;
     int has_executed = 0;
 
     display_welcome_prompt();
@@ -14,7 +15,7 @@ int main(void) {
     while (1) {
 		/* Avoid showing a fake [exit:0] status before any command has actually run */
         if (has_executed) {
-            display_status_prompt(status);
+            display_status_prompt(status, exec_time_ms);
         } else {
             display_first_prompt();
         }
@@ -26,7 +27,7 @@ int main(void) {
             break;
         }
 
-        if (execute_command(command, &status)) {
+        if (execute_command(command, &status, &exec_time_ms)) {
 			has_executed=1;
 		}
     }
