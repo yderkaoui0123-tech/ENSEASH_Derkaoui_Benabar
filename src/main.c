@@ -1,4 +1,5 @@
 #include <stdlib.h>
+#include <string.h>
 #include "display.h"
 #include "shell.h"
 
@@ -15,9 +16,13 @@ int main(void) {
         if (bytes_read <= 0) {
             break;
         }
+		if (strncmp(command, EXIT_CMD, MAX_CMD_LEN) == 0) {
+            break;
+        }
 
         execute_command(command);
     }
 
+    display_exit_message();
     return EXIT_SUCCESS;
 }
